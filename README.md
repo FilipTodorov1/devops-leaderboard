@@ -1,4 +1,4 @@
-# Leaderboard API: DevOps practice project
+# Leaderboard API (drill A)
 
 A tiny game leaderboard service (FastAPI + Redis). The app is deliberately
 small and **already done**, so your two days go into everything around it:
