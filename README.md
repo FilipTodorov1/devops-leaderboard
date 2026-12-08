@@ -40,3 +40,5 @@ k8s/                                        # Day 1: Kubernetes on kind
 infra/                                      # Day 2: Terraform for AWS
 scripts/                                    # Day 2: deploy helpers
 ```
+
+Practice project: FastAPI + Redis, shipped with Docker, GitHub Actions, Kubernetes, Terraform and AWS.
