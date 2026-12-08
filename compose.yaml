@@ -1,0 +1,30 @@
+# Local development stack: `docker compose up --build`
+services:
+  app:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+    image: leaderboard:local
+    ports:
+      - "8000:8000"          # host:container
+    environment:
+      REDIS_URL: redis://redis:6379/0   # "redis" resolves via Docker's built-in DNS
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # persist to disk
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    # No "ports:" on purpose: only the app needs to reach Redis
+
+volumes:
+  redis-data:
